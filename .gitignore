@@ -1,0 +1,26 @@
+# Data and generated outputs
+data/
+outputs/
+checkpoints/
+mlruns/
+wandb/
+*.pt
+*.pth
+*.onnx
+
+# Reference solutions (personal study material, not part of the published project)
+solutions/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+kaggle.json
+.env
+
+# Microsoft Word
+*.docx

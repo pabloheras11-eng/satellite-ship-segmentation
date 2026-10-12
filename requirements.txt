@@ -1,0 +1,20 @@
+# Phase 1 — data exploration
+numpy
+pandas
+matplotlib
+pillow
+
+# Phase 2–3 — training (uncomment when needed; on Kaggle most are preinstalled)
+# torch
+# torchvision
+# albumentations
+# segmentation-models-pytorch
+# ultralytics
+# mlflow
+
+# Phase 4 — deployment
+# onnx
+# onnxruntime
+# fastapi
+# uvicorn
+# gradio
