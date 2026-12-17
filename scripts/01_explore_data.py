@@ -94,8 +94,6 @@ def rle_decode(rle: str | float, shape: tuple[int, int] = IMG_SHAPE) -> np.ndarr
         flat[start : start + length] = 1
     return flat.reshape(shape, order="F")
 
-    raise NotImplementedError("TODO 1: implementa rle_decode")
-
 
 def rle_encode(mask: np.ndarray) -> str:
     """Encode a binary mask as an RLE string (inverse of `rle_decode`)."""
@@ -115,7 +113,13 @@ def rle_encode(mask: np.ndarray) -> str:
     #   5. No olvides que el RLE cuenta desde 1.
     #   6. Une los números en un string separado por espacios: " ".join(map(str, ...))
     # Se puede hacer sin ningún bucle for. Si te sale con bucle, vale igual de momento.
-    raise NotImplementedError("TODO 2: implementa rle_encode")
+    flat = mask.flatten(order="F")
+    padded = np.concatenate([[0], flat, [0]])
+    changes = np.where(padded[1:] != padded[:-1])[0]  #
+    starts = changes[0::2] + 1  # convert to 1-indexed
+    lengths = changes[1::2] - changes[0::2]
+    rle = " ".join(map(str, np.column_stack((starts, lengths)).flatten()))
+    return rle
 
 
 def ship_area_from_rle(rle: str | float) -> int:
